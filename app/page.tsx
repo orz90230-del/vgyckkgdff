@@ -1,96 +1,60 @@
-"use client"
+import { LockKeyhole, Send } from "lucide-react"
 
-import { useState } from "react"
-import { Sidebar } from "@/components/sidebar"
-import { RemoteDesktop } from "@/components/remote-desktop"
-import { Header } from "@/components/header"
-import { FunTab } from "@/components/fun-tab"
-import { FilesTab } from "@/components/files-tab"
-import { BuilderTab } from "@/components/builder-tab"
-import { DesignSettings } from "@/components/design-settings"
-import { VoiceChat } from "@/components/voice-chat"
-import { Console } from "@/components/console"
-
-export type User = {
-  id: string
-  name: string
-  hostname: string
-  status: "online" | "offline" | "away"
-  ip: string
-  os: string
-  lastSeen: string
-}
-
-export type TabType = "desktop" | "fun" | "files" | "builder" | "design"
-
-export default function Home() {
-  const [selectedUser, setSelectedUser] = useState<User | null>(null)
-  const [activeTab, setActiveTab] = useState<TabType>("desktop")
-  const [users, setUsers] = useState<User[]>([
-    {
-      id: "1",
-      name: "PC-Office-01",
-      hostname: "DESKTOP-A1B2C3",
-      status: "online",
-      ip: "192.168.1.101",
-      os: "Windows 11 Pro",
-      lastSeen: "Сейчас",
-    },
-    {
-      id: "2",
-      name: "PC-Home-Main",
-      hostname: "HOME-PC-MAIN",
-      status: "online",
-      ip: "192.168.1.102",
-      os: "Windows 10 Pro",
-      lastSeen: "Сейчас",
-    },
-    {
-      id: "3",
-      name: "Laptop-Work",
-      hostname: "LAPTOP-X9Y8Z7",
-      status: "away",
-      ip: "192.168.1.103",
-      os: "Windows 11 Home",
-      lastSeen: "5 минут назад",
-    },
-    {
-      id: "4",
-      name: "PC-Server-01",
-      hostname: "SERVER-MAIN",
-      status: "offline",
-      ip: "192.168.1.104",
-      os: "Windows Server 2022",
-      lastSeen: "2 часа назад",
-    },
-  ])
-
-  const renderContent = () => {
-    switch (activeTab) {
-      case "desktop":
-        return <RemoteDesktop selectedUser={selectedUser} />
-      case "fun":
-        return <FunTab selectedUser={selectedUser} />
-      case "files":
-        return <FilesTab selectedUser={selectedUser} />
-      case "builder":
-        return <BuilderTab />
-      case "design":
-        return <DesignSettings />
-      default:
-        return <RemoteDesktop selectedUser={selectedUser} />
-    }
-  }
-
+export default function Page() {
   return (
-    <div className="flex h-screen bg-background">
-      <Sidebar users={users} selectedUser={selectedUser} onSelectUser={setSelectedUser} />
-      <div className="flex-1 flex flex-col">
-        <Header selectedUser={selectedUser} activeTab={activeTab} setActiveTab={setActiveTab} />
-        {renderContent()}
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0a0a0a] px-6">
+      {/* Background glow effect */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <div className="h-[500px] w-[500px] rounded-full bg-blue-500/10 blur-[120px]" />
       </div>
-      <VoiceChat selectedUser={selectedUser} />
-      <Console />
-    </div>
+
+      <div className="relative z-10 flex w-full max-w-md flex-col items-center gap-8 text-center">
+        {/* Lock icon */}
+        <div className="flex h-20 w-20 items-center justify-center rounded-full border border-white/10 bg-white/5 backdrop-blur-sm">
+          <LockKeyhole className="h-10 w-10 text-white/80" />
+        </div>
+
+        {/* Main text */}
+        <div className="space-y-4">
+          <h1 className="text-balance text-3xl font-bold tracking-tight text-white">
+            Сайт закрыт
+          </h1>
+          <p className="text-pretty text-lg text-neutral-400">
+            Доступ к сайту временно ограничен
+          </p>
+        </div>
+
+        {/* Divider */}
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
+        {/* Restore access section */}
+        <div className="space-y-4">
+          <p className="text-sm uppercase tracking-widest text-neutral-500">
+            Восстановить доступ
+          </p>
+
+          {/* Telegram button */}
+          <a
+            href="https://t.me/orixman"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 rounded-full bg-[#0088cc] px-8 py-4 text-lg font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-[#0099dd] hover:shadow-[0_0_30px_rgba(0,136,204,0.5)]"
+          >
+            <Send className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+            <span>Написать в Telegram</span>
+          </a>
+
+          {/* Username */}
+          <p className="text-lg font-medium text-white/90">
+            @orixman
+          </p>
+        </div>
+
+        {/* Footer note */}
+        <p className="mt-4 text-xs text-neutral-600">
+          Нажмите на кнопку выше для связи
+        </p>
+      </div>
+    </main>
   )
 }
